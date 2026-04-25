@@ -1,0 +1,15 @@
+# このディレクトリ内のファイルのみを管理する
+# （wp-content/mu-plugins/ 全体ではなくこのプラグインのみ）
+
+# OS
+.DS_Store
+Thumbs.db
+
+# エディタ
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# PHP
+*.log
