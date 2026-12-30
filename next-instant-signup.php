@@ -10,6 +10,10 @@
  * Text Domain: next-instant-signup
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // ブロックテーマ（unitone）には header.php / footer.php がないため、
 // wp-signup.php の get_header()/get_footer() が出す非推奨通知を抑制する。
 add_filter(
