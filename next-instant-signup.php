@@ -3,7 +3,7 @@
  * Plugin Name: NExT-Instant Signup
  * Plugin URI: https://next-season.net
  * Description: ワークショップ参加者が確認メールなしで即時登録でき、ログイン情報をログインページに表示する WordPress Multisite 用 mu-plugin。
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: NExT-Season
  * Author URI: https://next-season.net
  * License: GPL v2 or later
