@@ -10,6 +10,10 @@
  * Text Domain: next-instant-signup
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // ブロックテーマ（unitone）には header.php / footer.php がないため、
 // wp-signup.php の get_header()/get_footer() が出す非推奨通知を抑制する。
 add_filter(
@@ -47,6 +51,17 @@ add_action( 'user_register', function ( $user_id ) {
 	$slug = preg_replace( '/[^a-z0-9-]/', '', strtolower( $username ) );
 
 	if ( empty( $slug ) ) {
+		return;
+	}
+
+	// 予約済みパス（blog, feed, page, embed, wp-admin 等）や禁止名でサイトを作ると、
+	// メインサイトの URL（/blog/ 配下の投稿や /feed/ など）を乗っ取れてしまうため除外する。
+	// wpmu_create_blog() 自体はこれらを検証しない。
+	$reserved = array_merge(
+		get_subdirectory_reserved_names(),
+		(array) get_site_option( 'illegal_names', array() )
+	);
+	if ( in_array( $slug, array_map( 'strtolower', $reserved ), true ) ) {
 		return;
 	}
 
